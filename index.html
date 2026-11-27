@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lovely Gifts ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe1eb, #f7b8ce, #fff0f5);
+    color: #743d54;
+}
+
+.card {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px 25px;
+    text-align: center;
+    background: rgba(255,255,255,.85);
+    border-radius: 25px;
+    box-shadow: 0 15px 45px #b65b7930;
+}
+
+h1 {
+    color: #c34e79;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.heart {
+    color: #d94f80;
+    font-size: 25px;
+}
+
+p {
+    line-height: 2;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #e8b2c5;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 18px;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #c34e79;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #a83c65;
+}
+
+#error {
+    color: #d12e5c;
+}
+
+#message {
+    display: none;
+    animation: appear 1s ease;
+}
+
+.letter {
+    background: #fff4f8;
+    border-radius: 18px;
+    padding: 20px;
+    margin-top: 20px;
+    line-height: 2.2;
+    font-size: 18px;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    color: #d94f80;
+    animation: float 6s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>Lovely Gifts</h1>
+    <div class="heart">♡ ♥ ♡</div>
+
+    <div id="login">
+        <h2>🎁</h2>
+        <p>فيه حاجة صغيرة مستنياكي...</p>
+
+        <p>اكتبي الباسورد علشان تفتحي هديتك</p>
+
+        <input type="password" id="password"
+        placeholder="Password">
+
+        <button onclick="openGift()">
+            افتحي هديتك ❤️
+        </button>
+
+        <p id="error"></p>
+    </div>
+
+    <div id="message">
+
+        <h2 style="color:#c34e79">
+            رسالة مخصوص ليكي يا ريم ❤️
+        </h2>
+
+        <div class="letter">
+
+            <p>بحبك أوي يا ريم ❤️</p>
+
+            <p>
+            ومش عايزك تزعلي مني على الفترة اللي فاتت،
+            علشان كنت عصبي معاكي، ومقدّرش كفاية
+            إنك مريتي معايا بالفترة دي.
+            </p>
+
+            <p>
+            أنا بحبك أوي أوي أوي ❤️
+            </p>
+
+        </div>
+
+        <div class="heart">♥ ♥ ♥</div>
+
+    </div>
+
+    <p style="color:#bd91a3;font-size:12px">
+        Made with love · Lovely Gifts
+    </p>
+
+</div>
+
+<script>
+
+function openGift() {
+
+    let password = document.getElementById("password").value;
+
+    if(password.toLowerCase().trim() === "love") {
+
+        document.getElementById("login").style.display = "none";
+
+        document.getElementById("message").style.display = "block";
+
+        createHearts();
+
+    } else {
+
+        document.getElementById("error").innerText =
+        "الباسورد مش صح، حاولي تاني ❤️";
+
+    }
+
+}
+
+document.getElementById("password").addEventListener("keydown", function(e) {
+    if(e.key === "Enter") openGift();
+});
+
+function createHearts() {
+
+    for(let i = 0; i < 25; i++) {
+
+        let heart = document.createElement("span");
+
+        heart.className = "floating";
+        heart.innerHTML = "♥";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+        heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 10000);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
